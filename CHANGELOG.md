@@ -4,6 +4,12 @@ All notable changes to `@andyfooblah/knowledge-common`. Versions follow
 [semver](https://semver.org/); entries before 1.3.0 were moved here from the
 README's "Version history".
 
+## 1.3.2 (2026-12-11)
+
+- **Fixed:** peer ranges now accept `firebase` 13 and `@google/genai` 3, the
+  versions this package is already developed and tested against. Consumers on
+  firebase 13 no longer hit an `ERESOLVE` peer conflict on `npm ci`.
+
 ## 1.3.1 (2026-09-10)
 
 - **Fixed:** the date/time tools (`computeTimeDifference`, `computeTimeOffset`,
