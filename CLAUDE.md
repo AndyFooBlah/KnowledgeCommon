@@ -56,17 +56,16 @@ npm run build:lib          # build the ESM library bundle into dist/
 
 ## Publishing
 
-Publish is triggered by pushing a `v*` tag (or publishing a GitHub Release).
-`publish.yml` runs type-check + tests, builds the library, and publishes to
-npmjs.org via **npm Trusted Publishing (OIDC)** — there is no `NPM_TOKEN`
-secret and there must never be one. The package owner configures the Trusted
-Publisher once on npmjs.com (see README → "Releasing"). The workflow also
-fails if the tag does not match `package.json`'s version.
+Publish is triggered ONLY by publishing a GitHub Release (`release: published`);
+a bare tag push does not publish. `publish.yml` runs type-check + tests, builds
+the library, and publishes to npmjs.org via **npm Trusted Publishing (OIDC)** —
+there is no `NPM_TOKEN` secret and there must never be one. The workflow fails
+if the tag does not match `package.json`'s version.
 
 ```bash
 # bump version in package.json + add a CHANGELOG.md entry, commit, push, then:
-git tag -a v1.3.1 -m "v1.3.1"
-git push origin v1.3.1
+gh release create vX.Y.Z --generate-notes
+npm view @andyfooblah/knowledge-common version   # may lag a minute
 ```
 
 Default Gemini model IDs live in `DEFAULT_MODELS` (`src/services/config.ts`)
