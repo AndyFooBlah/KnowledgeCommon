@@ -4,6 +4,17 @@ All notable changes to `@andyfooblah/knowledge-common`. Versions follow
 [semver](https://semver.org/); entries before 1.3.0 were moved here from the
 README's "Version history".
 
+## 1.4.0 (2026-12-29)
+
+- **Changed:** the date/time default model (`DEFAULT_MODELS.dateTime`) is now
+  `gemini-helium` (Gemini 4), replacing `gemini-3.5-flash-lite` (#55). The
+  date/time calls now send `thinkingConfig: { thinkingLevel: 'LOW' }`
+  (exported as `DATETIME_THINKING`), because Gemini 4 defaults to HIGH
+  thinking. Consumers whose broker allow-lists models must add
+  `gemini-helium`, or pin the old id with `models: { dateTime }`; the broker
+  must also forward `thinkingConfig`. The embedding default
+  (`gemini-embedding-001`) is unchanged.
+
 ## 1.3.2 (2026-12-11)
 
 - **Fixed:** peer ranges now accept `firebase` 13 and `@google/genai` 3, the

@@ -123,7 +123,7 @@ Handles fuzzy date arithmetic — useful for voice apps where users say things l
 | `getTimeDifference(dateA, dateB, currentDateTime)` | Compute the duration between two natural-language date expressions |
 | `getTimeOffset(date, offset, currentDateTime)` | Compute a date relative to a base date expression |
 
-Both tools normalize the expressions with a small Gemini model through your broker (`DEFAULT_MODELS.dateTime`, currently `gemini-3.5-flash-lite`). If Google retires that model before this library updates, set `models: { dateTime: '<current id>' }` in `initializeKnowledgeCommon` — no release needed. Model IDs are checked against `models.json` in tests and against the live API by `npm run check:models` (needs `GEMINI_API_KEY`).
+Both tools normalize the expressions with a small Gemini model through your broker (`DEFAULT_MODELS.dateTime`, currently `gemini-helium`, called with `thinkingConfig: { thinkingLevel: 'LOW' }`). If Google retires that model before this library updates, set `models: { dateTime: '<current id>' }` in `initializeKnowledgeCommon` — no release needed. Model IDs are checked against `models.json` in tests and against the live API by `npm run check:models` (needs `GEMINI_API_KEY`).
 
 ---
 
@@ -177,7 +177,7 @@ Must be called once at app startup before any tools are used.
 | `toolOverrides` | `KnowledgeToolOverrides` | No | Replace direct API calls with your own server-side proxies (Maps, Weather, Wikipedia cache write) |
 | `cacheWikipediaArticle` | `(articleId, title) => Promise<{ chunkCount }>` | No | Server-side Wikipedia cache filler — required when Firestore rules deny client writes to `wikipedia_cache` (recommended posture) |
 | `debug` | `boolean` | No | Enables verbose logs that may include user query text. Off by default. |
-| `models` | `{ dateTime?: string; embedding?: string }` | No | Override the Gemini model IDs the library calls (defaults: `DEFAULT_MODELS` — `gemini-3.5-flash-lite` for date/time, `gemini-embedding-001` for Wikipedia embeddings). Resolved at call time, so you can move off a retired model without a new release. Changing `embedding` changes the vector space — clear `wikipedia_cache` when you do. |
+| `models` | `{ dateTime?: string; embedding?: string }` | No | Override the Gemini model IDs the library calls (defaults: `DEFAULT_MODELS` — `gemini-helium` for date/time, `gemini-embedding-001` for Wikipedia embeddings). Resolved at call time, so you can move off a retired model without a new release. Changing `embedding` changes the vector space — clear `wikipedia_cache` when you do. |
 
 ### `allKnowledgeTools`
 

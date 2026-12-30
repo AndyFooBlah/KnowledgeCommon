@@ -24,8 +24,8 @@
  *
  * Architecture:
  *   1. Normalize each expression to a structured estimate via Gemini
- *      (`DATETIME_MODEL` by default — a Flash-Lite model: fast, cheap,
- *      structured output; overridable via `models.dateTime` in the config).
+ *      (`DATETIME_MODEL` by default — a small, cheap model with low thinking
+ *      and JSON output; overridable via `models.dateTime` in the config).
  *   2. Do arithmetic on the normalized ISO strings in TypeScript.
  *   3. Qualify the human-readable output with the inferred confidence level.
  *
@@ -53,6 +53,16 @@ import { getKnowledgeConfig, getModel, DEFAULT_MODELS } from './config';
  * so consumers can move off a retired model without a library release.
  */
 export const DATETIME_MODEL = DEFAULT_MODELS.dateTime;
+
+/**
+ * Thinking setting sent with every date/time call. Gemini 4 models such as
+ * `gemini-helium` default to HIGH thinking, which costs about 1,100 extra
+ * output tokens and ~3 s per normalization; LOW gave the same answers in
+ * spot checks at a quarter of the thinking tokens. A `models.dateTime`
+ * override must accept `thinkingLevel` (Gemini 3 and later do; 2.5-era
+ * models that only take `thinkingBudget` do not).
+ */
+export const DATETIME_THINKING = Object.freeze({ thinkingLevel: 'LOW' as const });
 
 // ---------------------------------------------------------------------------
 // Types
@@ -166,6 +176,7 @@ export async function normalizeDate(
       systemInstruction: NORMALIZE_SYSTEM,
       responseMimeType: 'application/json',
       temperature: 0,
+      thinkingConfig: DATETIME_THINKING,
     },
   });
 
@@ -530,6 +541,7 @@ Examples:
   "45 seconds after"     → { "offset_seconds": 45, "description": "45 seconds later" }`,
       responseMimeType: 'application/json',
       temperature: 0,
+      thinkingConfig: DATETIME_THINKING,
     },
   });
 

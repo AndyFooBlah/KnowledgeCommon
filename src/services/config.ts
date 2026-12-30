@@ -184,12 +184,11 @@ export interface KnowledgeModelOverrides {
 }
 
 /**
- * Default model IDs. Verified against https://ai.google.dev/gemini-api/docs/models
- * on 2026-09-10; `models.json` at the repo root is the allow-list that
+ * Default model IDs. Verified live against the Gemini API on 2026-12-29; `models.json` at the repo root is the allow-list that
  * `scripts/check-models.mjs` re-verifies against the live API.
  */
 export const DEFAULT_MODELS: Readonly<Required<KnowledgeModelOverrides>> = Object.freeze({
-  dateTime: 'gemini-3.5-flash-lite',
+  dateTime: 'gemini-helium',
   embedding: 'gemini-embedding-001',
 });
 

@@ -23,6 +23,7 @@ import {
   computeTimeOffset,
   normalizeDate,
   DATETIME_MODEL,
+  DATETIME_THINKING,
   type NormalizedDate,
   type DateTimePoint,
 } from '../../services/dateTimeUtils';
@@ -728,6 +729,18 @@ describe('model selection', () => {
     await normalizeDate('summer 1997', NOW);
     expect(mockInvokeGemini).toHaveBeenCalledTimes(1);
     expect(mockInvokeGemini.mock.calls[0][0].model).toBe(DATETIME_MODEL);
+  });
+
+  it('sends low thinking on every date/time call (Gemini 4 defaults to HIGH)', async () => {
+    mockInvokeGemini
+      .mockResolvedValueOnce({ text: JSON.stringify(sample) })
+      .mockResolvedValueOnce({ text: JSON.stringify({ offset_seconds: 3600, description: '1 hour later' }) });
+    await computeTimeOffset('summer 1997', '1 hour later', NOW);
+    expect(mockInvokeGemini).toHaveBeenCalledTimes(2);
+    for (const call of mockInvokeGemini.mock.calls) {
+      expect(call[0].config.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
+      expect(call[0].config.thinkingConfig).toBe(DATETIME_THINKING);
+    }
   });
 
   it('uses models.dateTime from the config at call time (no re-import needed)', async () => {

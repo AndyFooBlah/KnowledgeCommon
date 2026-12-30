@@ -1,6 +1,6 @@
 {
   "name": "@andyfooblah/knowledge-common",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "General-purpose knowledge and utility tools for AI agents powered by Google Gemini.",
   "license": "Apache-2.0",
   "repository": {

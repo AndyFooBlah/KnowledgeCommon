@@ -56,6 +56,7 @@ export {
   formatDuration,
   formatDate,
   DATETIME_MODEL,
+  DATETIME_THINKING,
 } from './services/dateTimeUtils';
 export type {
   NormalizedDate,
